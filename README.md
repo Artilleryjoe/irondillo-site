@@ -87,7 +87,8 @@ the workflow-provided `GITHUB_SHA` automatically.
 ## Content guidelines
 
 * Keep images in `assets/`. Remove unused media so the repository stays lightweight.
-* Inline Tailwind classes control styling; no additional CSS build pipeline is necessary.
+* Shared layouts and local fonts are defined in `styles.css`. Load it after Tailwind. The licensed font files and their licenses live in `assets/fonts/`.
+* Keep the shared navigation and footer consistent across the static pages. Mark the current page with `aria-current` and keep the skip link pointed at `main`.
 * The contact page offers direct phone and email links. Keep both actionable with `tel:` and `mailto:` URLs, and do not add a submission form without revisiting the privacy and security documentation.
 * For any metadata updates (Open Graph, SEO), update the relevant `<meta>` tags across the HTML pages.
 
@@ -99,7 +100,6 @@ When adding or revising testimonials, follow this checklist so updates stay cons
 * Optional anonymization: if requested, replace identifying details with an approved alias (for example, first name + industry) while preserving the approved quote text.
 * Keep quotes exact as approved; only make wording edits when the client explicitly approves changes.
 * Avoid disclosing confidential project specifics, internal security details, or private business information in testimonial copy.
-* Edit location: `index.html` (testimonials section). Styling source: `styles.css` (testimonial-related classes).
 
 ## Security-policy reference
 
