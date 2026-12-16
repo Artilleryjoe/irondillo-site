@@ -70,7 +70,9 @@ The production site is deployed from `main` by
 [`.github/workflows/static.yml`](.github/workflows/static.yml). After validation,
 the workflow rebuilds `dist`, configures GitHub Pages with
 `actions/configure-pages`, uploads `dist` with `actions/upload-pages-artifact`, and
-publishes that artifact with `actions/deploy-pages`.
+publishes that artifact with `actions/deploy-pages`. Each attempt uses a distinct
+`github-pages-<attempt>` name. The deploy job uses `actions: read` to check that
+the uploaded ID appears under that name before handing it to Pages.
 
 The repository must have **Settings → Pages → Build and deployment → Source** set
 to **GitHub Actions**. The workflow supplies the required `pages: write` and
